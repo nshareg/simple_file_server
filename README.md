@@ -1,3 +1,3 @@
 # Java file server
 
-Compile with `javac Server.java` and run with `java Server`. Open http://localhost:8080/.
+Compile with `javac *.java` and run with `java Server`. Open http://localhost:8080/.

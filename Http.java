@@ -55,8 +55,11 @@ class Http {
                 error(out, 400, "Bad Request", head);
                 return;
             }
-            if (Files.isDirectory(path)) path = path.resolve("index.html");
-            if (Files.isRegularFile(path)) {
+            if (Files.isDirectory(path)) {
+                byte[] page = FilesPage.list(path, uri).getBytes(StandardCharsets.UTF_8);
+                headers(out, 200, "OK", "text/html; charset=utf-8", page.length, "");
+                if (!head) out.write(page);
+            } else if (Files.isRegularFile(path)) {
                 String type = Files.probeContentType(path);
                 headers(out, 200, "OK", type == null ? "application/octet-stream" : type, Files.size(path), "");
                 if (!head) Files.copy(path, out);

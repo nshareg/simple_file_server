@@ -43,6 +43,7 @@ class FilesPage {
             String lower = name.toLowerCase(Locale.ROOT);
             if (name.startsWith(".") || Files.isSymbolicLink(entry)) continue;
             boolean folder = Files.isDirectory(entry);
+            if (!folder && (lower.endsWith(".html") || lower.endsWith(".htm"))) continue;
             String link = base + URLEncoder.encode(name, StandardCharsets.UTF_8).replace("+", "%20");
             if (folder) { name += "/"; link += "/"; }
             page.append("<li><a href=\"").append(escape(link)).append("\">").append(escape(name)).append("</a></li>");

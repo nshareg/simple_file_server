@@ -28,6 +28,7 @@ class FilesPage {
         String base = uri.getRawPath();
         if (!base.endsWith("/")) base += "/";
         StringBuilder page = new StringBuilder("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>Files</title></head><body>");
+        page.append("<form action=\"/connect\" method=\"get\"><label>Peer IP: <input name=\"peer\" placeholder=\"192.168.1.5\" required></label> <button type=\"submit\">Connect to peer</button></form>");
         page.append("<h1>Files in ").append(escape(uri.getPath())).append("</h1><ul>");
         if (!uri.getPath().equals("/")) {
             String withoutSlash = base.substring(0, base.length() - 1);

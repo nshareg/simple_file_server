@@ -55,6 +55,15 @@ class Http {
                 error(out, 400, "Bad Request", head);
                 return;
             }
+            if (uri.getPath().equals("/connect")) {
+                String address = Peer.fromQuery(uri.getRawQuery());
+                if (address == null) {
+                    error(out, 400, "Bad Request", head);
+                } else {
+                    write(out, "HTTP/1.1 303 See Other\r\nLocation: http://" + address + "/\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+                }
+                return;
+            }
             if (Files.isDirectory(path)) {
                 byte[] page = FilesPage.list(path, uri).getBytes(StandardCharsets.UTF_8);
                 headers(out, 200, "OK", "text/html; charset=utf-8", page.length, "");

@@ -8,6 +8,15 @@ public class Server {
     static final String ROOT = "public_html";
 
     public static void main(String[] args) throws Exception {
+        if (args.length == 2 && args[0].equals("-peer")) {
+            Peer.visit(args[1]);
+            return;
+        }
+        if (args.length != 0) {
+            System.out.println("usage: java Server [-peer ip:port]");
+            return;
+        }
+
         Semaphore clients = new Semaphore(100);
         try (ServerSocket server = new ServerSocket(PORT)) {
             System.out.println("server listening on http://localhost:" + PORT);
